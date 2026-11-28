@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FOOTZONE | Futbol Ekipmanları</title>
+
+    <meta name="description"
+          content="Profesyonel futbol ürünleri, formalar, kramponlar, toplar ve ekipmanlar.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="container top-bar-content">
+        <div class="top-left">
+            <span>
+                <i class="fa-solid fa-truck-fast"></i>
+                1.500 TL ve üzeri ücretsiz kargo
+            </span>
+            <span>
+                <i class="fa-solid fa-shield-halved"></i>
+                Güvenli alışveriş
+            </span>
+        </div>
+
+        <div class="top-right">
+            <a href="#" data-modal="contact">Destek</a>
+            <span>|</span>
+            <a href="#" id="storeLocatorBtn">Mağazalar</a>
+        </div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="header" id="header">
+    <div class="container header-main">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <a href="#" class="logo" id="logo">
+            FOOT<span>ZONE</span>
+        </a>
+
+        <div class="search-wrapper">
+            <form class="search-box" id="searchForm">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Ürün, marka veya kategori ara..."
+                    autocomplete="off"
+                >
+                <button type="submit">Ara</button>
+            </form>
+            <div class="search-results-preview" id="searchPreview"></div>
+        </div>
+
+        <div class="header-actions">
+            <button class="header-action" id="themeBtn" title="Tema Değiştir">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button class="header-action" id="accountBtn">
+                <i class="fa-regular fa-user"></i>
+                <span class="action-label" id="accountBtnLabel">Hesabım</span>
+            </button>
+
+            <button class="header-action favorite-action" id="favoriteHeaderBtn" title="Favoriler">
+                <i class="fa-regular fa-heart"></i>
+                <span class="counter" id="favoriteCount">0</span>
+            </button>
+
+            <button class="header-action cart-action" id="cartBtn">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="action-label">Sepetim</span>
+                <span class="counter" id="cartCount">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav" id="mainNav">
+        <div class="container nav-content">
+            <div class="category-menu">
+                <button id="categoriesBtn">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                    Kategoriler
+                </button>
+
+                <div class="mega-menu" id="megaMenu">
+                    <div class="mega-column">
+                        <h4>AYAKKABILAR</h4>
+                        <a href="#" data-category="Krampon">Krampon</a>
+                        <a href="#" data-category="Krampon">Futsal</a>
+                        <a href="#" data-category="Krampon">Salon Ayakkabısı</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4>GİYİM</h4>
+                        <a href="#" data-category="Forma">Formalar</a>
+                        <a href="#" data-category="Şort">Şort</a>
+                        <a href="#" data-category="Eşofman">Eşofman</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4>EKİPMAN</h4>
+                        <a href="#" data-category="Top">Futbol Topları</a>
+                        <a href="#" data-category="Eldiven">Kaleci Eldivenleri</a>
+                    </div>
+
+                    <div class="mega-column mega-highlight">
+                        <span>PRO KOLEKSİYON</span>
+                        <strong>
+                            Oyunun<br>
+                            seviyesini<br>
+                            yükselt.
+                        </strong>
+                        <button id="proCollectionBtn">Koleksiyonu Gör</button>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#products" id="navNewArrivals">Yeni Gelenler</a>
+            <a href="#products" data-filter="Krampon">Kramponlar</a>
+            <a href="#products" data-filter="Forma">Formalar</a>
+            <a href="#products" data-filter="Top">Futbol Topları</a>
+            <a href="#products" data-filter="Eldiven">Kaleci</a>
+            <a href="#campaigns">Kampanyalar</a>
+            <a href="#brands">Markalar</a>
+        </div>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-slider">
+        <div class="hero-slide active">
+            <div class="hero-content container">
+                <div class="hero-text">
+                    <span class="eyebrow">FOOTZONE PRO</span>
+                    <h1>
+                        Oyununun
+                        <span>seviyesini yükselt.</span>
+                    </h1>
+                    <p>
+                        Profesyonellerin tercih ettiği kramponlar,
+                        futbol topları, formalar ve ekipmanlar
+                        FOOTZONE'da.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" id="heroShopBtn">
+                            Alışverişe Başla
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button class="btn btn-light" id="heroCampaignBtn">
+                            Kampanyaları Gör
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div>
+                            <strong>25K+</strong>
+                            <span>Mutlu Müşteri</span>
+                        </div>
+                        <div>
+                            <strong>1.200+</strong>
+                            <span>Ürün</span>
+                        </div>
+                        <div>
+                            <strong>4.9/5</strong>
+                            <span>Müşteri Puanı</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-slide slide-two">
+            <div class="hero-content container">
+                <div class="hero-text">
+                    <span class="eyebrow">NIKE MERCURIAL</span>
+                    <h1>
+                        Hızını
+                        <span>sahaya taşı.</span>
+                    </h1>
+                    <p>
+                        Yeni sezon Mercurial koleksiyonu
+                        şimdi FOOTZONE'da.
+                    </p>
+                    <button class="btn btn-primary" data-filter="Krampon">
+                        Koleksiyonu Keşfet
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-controls">
+            <button class="slider-arrow" id="prevSlide">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div class="slider-dots" id="sliderDots"></div>
+            <button class="slider-arrow" id="nextSlide">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <div class="container features-grid">
+        <div class="feature-box">
+            <div class="feature-icon"><i class="fa-solid fa-truck"></i></div>
+            <div>
+                <strong>Hızlı Kargo</strong>
+                <span>1-3 iş gününde teslimat</span>
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-icon"><i class="fa-solid fa-rotate-left"></i></div>
+            <div>
+                <strong>Kolay İade</strong>
+                <span>30 gün içerisinde ücretsiz iade</span>
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-icon"><i class="fa-solid fa-credit-card"></i></div>
+            <div>
+                <strong>Güvenli Ödeme</strong>
+                <span>256-bit SSL güvenliği</span>
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+            <div>
+                <strong>7/24 Destek</strong>
+                <span>Her zaman yanınızdayız</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section categories-section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="section-kicker">KATEGORİLER</span>
+                <h2>Sahaya hazır mısın?</h2>
+            </div>
+            <button class="text-btn" id="allCategoriesBtn">
+                Tümünü Gör
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div class="category-grid">
+            <button class="category-card" data-category="Krampon">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=700&q=85" alt="Krampon">
+                </div>
+                <div class="category-content">
+                    <h3>Krampon</h3>
+                    <span>Profesyonel Modeller</span>
+                </div>
+                <i class="fa-solid fa-arrow-right category-arrow"></i>
+            </button>
+
+            <button class="category-card" data-category="Forma">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=700&q=85" alt="Formalar">
+                </div>
+                <div class="category-content">
+                    <h3>Formalar</h3>
+                    <span>Yeni Sezon</span>
+                </div>
+                <i class="fa-solid fa-arrow-right category-arrow"></i>
+            </button>
+
+            <button class="category-card" data-category="Top">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1614632537190-23e4146777db?auto=format&fit=crop&w=700&q=85" alt="Futbol topu">
+                </div>
+                <div class="category-content">
+                    <h3>Toplar</h3>
+                    <span>Maç & Antrenman</span>
+                </div>
+                <i class="fa-solid fa-arrow-right category-arrow"></i>
+            </button>
+
+            <button class="category-card" data-category="Eldiven">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=700&q=85" alt="Kaleci eldiveni">
+                </div>
+                <div class="category-content">
+                    <h3>Kaleci</h3>
+                    <span>Üstün Kavrama</span>
+                </div>
+                <i class="fa-solid fa-arrow-right category-arrow"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCT SECTION -->
+<section class="section products-section" id="products">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="section-kicker">ÜRÜNLER</span>
+                <h2>Öne Çıkan Ürünler</h2>
+                <p id="productResultText">En popüler futbol ürünlerini keşfet.</p>
+            </div>
+            <button class="text-btn" id="clearFiltersBtn">Filtreleri Temizle</button>
+        </div>
+
+        <div class="shop-layout">
+            <!-- FILTERS -->
+            <aside class="filters" id="filtersPanel">
+                <div class="filter-header">
+                    <h3>Filtrele</h3>
+                    <button id="closeFiltersBtn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">
+                        Kategori
+                        <i class="fa-solid fa-chevron-up"></i>
+                    </div>
+                    <label><input type="checkbox" class="category-checkbox" value="Krampon"> Krampon <span>3</span></label>
+                    <label><input type="checkbox" class="category-checkbox" value="Forma"> Forma <span>3</span></label>
+                    <label><input type="checkbox" class="category-checkbox" value="Top"> Futbol Topu <span>2</span></label>
+                    <label><input type="checkbox" class="category-checkbox" value="Eldiven"> Kaleci Eldiveni <span>2</span></label>
+                    <label><input type="checkbox" class="category-checkbox" value="Şort"> Şort <span>1</span></label>
+                    <label><input type="checkbox" class="category-checkbox" value="Eşofman"> Eşofman <span>1</span></label>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">
+                        Marka
+                        <i class="fa-solid fa-chevron-up"></i>
+                    </div>
+                    <label><input type="checkbox" class="brand-checkbox" value="Nike"> Nike <span>4</span></label>
+                    <label><input type="checkbox" class="brand-checkbox" value="Adidas"> Adidas <span>5</span></label>
+                    <label><input type="checkbox" class="brand-checkbox" value="Puma"> Puma <span>2</span></label>
+                    <label><input type="checkbox" class="brand-checkbox" value="Uhlsport"> Uhlsport <span>1</span></label>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">
+                        Beden
+                        <i class="fa-solid fa-chevron-up"></i>
+                    </div>
+                    <div class="size-grid">
+                        <button class="size-btn">XS</button>
+                        <button class="size-btn">S</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn">L</button>
+                        <button class="size-btn">XL</button>
+                        <button class="size-btn">XXL</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">
+                        Fiyat Aralığı
+                        <i class="fa-solid fa-chevron-up"></i>
+                    </div>
+                    <div class="price-inputs">
+                        <input type="number" id="minPrice" placeholder="Min">
+                        <span>-</span>
+                        <input type="number" id="maxPrice" placeholder="Max">
+                    </div>
+                    <input type="range" id="priceRange" min="0" max="10000" step="100" value="10000">
+                    <div class="range-values">
+                        <span>₺0</span>
+                        <span id="rangeValue">₺10.000</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- PRODUCTS -->
+            <div class="products-area">
+                <div class="products-toolbar">
+                    <button class="mobile-filter-btn" id="mobileFilterBtn">
+                        <i class="fa-solid fa-sliders"></i>
+                        Filtrele
+                    </button>
+                    <span id="productsCount">12 ürün</span>
+                    <div class="sort-wrapper">
+                        <label for="sortProducts">Sırala:</label>
+                        <select id="sortProducts">
+                            <option value="featured">Önerilen</option>
+                            <option value="priceLow">Fiyat: Düşükten Yükseğe</option>
+                            <option value="priceHigh">Fiyat: Yüksekten Yükseğe</option>
+                            <option value="rating">En Yüksek Puan</option>
+                            <option value="newest">En Yeniler</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="productsGrid"></div>
+
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon"><i class="fa-solid fa-futbol"></i></div>
+                    <h3>Ürün bulunamadı</h3>
+                    <p>Filtrelerinizi değiştirmeyi deneyin.</p>
+                    <button class="btn btn-primary" id="resetFiltersBtn">Filtreleri Temizle</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROMO -->
+<section class="promo-section" id="campaigns">
+    <div class="container">
+        <div class="promo-banner">
+            <div class="promo-content">
+                <span>BU HAFTAYA ÖZEL</span>
+                <h2>
+                    Seçili ürünlerde
+                    <strong>%35'e varan</strong>
+                    indirim.
+                </h2>
+                <p>Sepette <strong>FOOT10</strong> koduyla ekstra %10 indirim kazan!</p>
+                <button class="btn btn-dark" id="promoShopBtn">
+                    Kampanyalı Ürünleri Gör
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="promo-decoration">
+                <i class="fa-solid fa-futbol"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BRANDS -->
+<section class="section brands-section" id="brands">
+    <div class="container">
+        <div class="section-header center">
+            <span class="section-kicker">MARKALAR</span>
+            <h2>Dünyanın en iyi markaları</h2>
+        </div>
+
+        <div class="brands-grid">
+            <button class="brand-card" data-brand="Nike">NIKE</button>
+            <button class="brand-card" data-brand="Adidas">adidas</button>
+            <button class="brand-card" data-brand="Puma">PUMA</button>
+            <button class="brand-card" data-brand="Uhlsport">uhlsport</button>
+            <button class="brand-card" data-brand="New Balance">NB</button>
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+    <div class="container newsletter-content">
+        <div>
+            <span class="section-kicker">FOOTZONE CLUB</span>
+            <h2>Avantajları kaçırma.</h2>
+            <p>Yeni ürünlerden, özel indirimlerden ve kampanyalardan ilk sen haberdar ol.</p>
+        </div>
+
+        <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="E-posta adresin" required>
+            <button type="submit">
+                Kayıt Ol
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-grid">
+        <div class="footer-column footer-brand">
+            <a href="#" class="logo footer-logo">FOOT<span>ZONE</span></a>
+            <p>Futbol tutkusunu profesyonel ekipmanlarla buluşturuyoruz.</p>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h4>Alışveriş</h4>
+            <a href="#products" data-filter="Krampon">Kramponlar</a>
+            <a href="#products" data-filter="Forma">Formalar</a>
+            <a href="#products" data-filter="Top">Futbol Topları</a>
+            <a href="#products" data-filter="Eldiven">Kaleci</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Yardım</h4>
+            <a href="#" data-modal="shipping">Kargo & Teslimat</a>
+            <a href="#" data-modal="returns">İade & Değişim</a>
+            <a href="#" data-modal="size">Beden Rehberi</a>
+            <a href="#" data-modal="faq">Sık Sorulan Sorular</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>FOOTZONE</h4>
+            <a href="#" data-modal="about">Hakkımızda</a>
+            <a href="#" id="storeFooterBtn">Mağazalarımız</a>
+            <a href="#" data-modal="contact">İletişim</a>
+            <a href="#" data-modal="privacy">Gizlilik Politikası</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container footer-bottom-content">
+            <span>© 2026 FOOTZONE. Tüm hakları saklıdır.</span>
+            <div class="payment-icons">
+                <i class="fa-brands fa-cc-visa"></i>
+                <i class="fa-brands fa-cc-mastercard"></i>
+                <i class="fa-brands fa-cc-amex"></i>
+                <i class="fa-solid fa-lock"></i>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+        <div>
+            <span class="section-kicker">FOOTZONE</span>
+            <h3>Sepetim</h3>
+        </div>
+        <button id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-empty" id="cartEmpty">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <h3>Sepetin boş</h3>
+        <p>Beğendiğin ürünleri sepete ekle.</p>
+        <button class="btn btn-primary" id="cartEmptyShopBtn">Alışverişe Başla</button>
+    </div>
+
+    <div class="cart-summary" id="cartSummary">
+        <div class="coupon-row">
+            <input type="text" id="couponInput" placeholder="Kupon kodu (Örn: FOOT10)">
+            <button id="couponBtn">Uygula</button>
+        </div>
+
+        <div class="summary-line">
+            <span>Ara toplam</span>
+            <strong id="subtotal">₺0</strong>
+        </div>
+
+        <div class="summary-line">
+            <span>Kargo</span>
+            <strong id="shippingPrice">₺79,90</strong>
+        </div>
+
+        <div class="summary-line discount-line">
+            <span>İndirim</span>
+            <strong id="discountPrice">-₺0</strong>
+        </div>
+
+        <div class="summary-total">
+            <span>Toplam</span>
+            <strong id="cartTotal">₺0</strong>
+        </div>
+
+        <button class="checkout-btn" id="checkoutBtn">
+            Ödemeye Geç
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <div class="secure-payment">
+            <i class="fa-solid fa-lock"></i>
+            Güvenli ve şifreli ödeme
+        </div>
+    </div>
+</aside>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="productModal">
+    <div class="modal-box product-modal-box">
+        <button class="modal-close" data-close="productModal"><i class="fa-solid fa-xmark"></i></button>
+        <div id="productModalContent"></div>
+    </div>
+</div>
+
+<!-- ACCOUNT MODAL (GİRİŞ / ÜYELİK / PROFİL) -->
+<div class="modal" id="accountModal">
+    <div class="modal-box auth-box">
+        <button class="modal-close" data-close="accountModal"><i class="fa-solid fa-xmark"></i></button>
+        <div class="auth-logo">FOOT<span>ZONE</span></div>
+
+        <!-- GİRİŞ / ÜYELİK FORMU -->
+        <div id="authFormContainer">
+            <h2 id="authTitle">Hesabına giriş yap</h2>
+            <p class="modal-subtitle" id="authSubtitle">Siparişlerini takip et, favorilerini kaydet.</p>
+
+            <form id="loginForm">
+                <label id="nameFieldLabel" style="display: none;">
+                    Ad Soyad
+                    <input type="text" id="authNameInput" placeholder="Adın Soyadın">
+                </label>
+
+                <label>
+                    E-posta
+                    <input type="email" id="authEmailInput" placeholder="ornek@email.com" required>
+                </label>
+
+                <label>
+                    Şifre
+                    <input type="password" id="authPasswordInput" placeholder="••••••••" required minlength="4">
+                </label>
+
+                <div class="auth-options" id="authOptionsRow">
+                    <label class="remember">
+                        <input type="checkbox" checked>
+                        Beni hatırla
+                    </label>
+                    <a href="#" id="forgotPasswordLink">Şifremi unuttum</a>
+                </div>
+
+                <button class="btn btn-primary full" type="submit" id="authSubmitBtn">Giriş Yap</button>
+            </form>
+
+            <div class="auth-divider">veya</div>
+
+            <button class="social-login" type="button" id="googleLoginBtn">
+                <i class="fa-brands fa-google"></i>
+                Google ile devam et
+            </button>
+
+            <p class="register-text">
+                <span id="registerPromptText">Hesabın yok mu?</span>
+                <button type="button" id="registerSwitch">Üye Ol</button>
+            </p>
+        </div>
+
+        <!-- GİRİŞ YAPILMIŞ KULLANICI PROFİLİ -->
+        <div id="userProfileContainer" style="display: none;">
+            <h2>Hoş geldin, <span id="profileUserName">Kullanıcı</span>!</h2>
+            <p class="modal-subtitle" id="profileUserEmail">ornek@email.com</p>
+
+            <div class="profile-summary-card">
+                <div>
+                    <strong id="profileFavCount">0</strong>
+                    <span>Favori Ürün</span>
+                </div>
+                <div>
+                    <strong id="profileOrderCount">0</strong>
+                    <span>Sipariş</span>
+                </div>
+            </div>
+
+            <button class="btn btn-dark full" type="button" id="logoutBtn" style="margin-top: 20px;">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Çıkış Yap
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal">
+    <div class="modal-box checkout-box">
+        <button class="modal-close" data-close="checkoutModal"><i class="fa-solid fa-xmark"></i></button>
+
+        <div class="checkout-header">
+            <span class="section-kicker">GÜVENLİ ÖDEME</span>
+            <h2>Siparişini tamamla</h2>
+        </div>
+
+        <div class="checkout-progress">
+            <div class="checkout-step active"><span>1</span> Teslimat</div>
+            <div class="progress-line"></div>
+            <div class="checkout-step active"><span>2</span> Kart Bilgileri</div>
+            <div class="progress-line"></div>
+            <div class="checkout-step"><span>3</span> Onay</div>
+        </div>
+
+        <form id="checkoutForm">
+            <div class="checkout-grid">
+                <div class="checkout-fields">
+                    <h3>Teslimat bilgileri</h3>
+
+                    <div class="two-inputs">
+                        <label>
+                            Ad
+                            <input type="text" id="firstName" placeholder="Adınız" required>
+                        </label>
+                        <label>
+                            Soyad
+                            <input type="text" id="lastName" placeholder="Soyadınız" required>
+                        </label>
+                    </div>
+
+                    <div class="two-inputs">
+                        <label>
+                            E-posta
+                            <input type="email" id="checkoutEmail" placeholder="ornek@email.com" required>
+                        </label>
+                        <label>
+                            Telefon
+                            <input type="tel" id="checkoutPhone" placeholder="05xx xxx xx xx" required>
+                        </label>
+                    </div>
+
+                    <label>
+                        Açık Adres
+                        <textarea id="checkoutAddress" rows="2" placeholder="Mahalle, sokak, bina ve daire no" required></textarea>
+                    </label>
+
+                    <div class="two-inputs">
+                        <label>
+                            İl
+                            <select id="citySelect" required>
+                                <option value="">Seçiniz</option>
+                                <option>İstanbul</option>
+                                <option>Ankara</option>
+                                <option>İzmir</option>
+                                <option>Bursa</option>
+                                <option>Antalya</option>
+                                <option>Adana</option>
+                                <option>Konya</option>
+                                <option>Trabzon</option>
+                            </select>
+                        </label>
+                        <label>
+                            Posta Kodu
+                            <input type="text" id="postalCode" placeholder="34000" required>
+                        </label>
+                    </div>
+
+                    <h3 style="margin-top: 10px;">Kart Bilgileri</h3>
+
+                    <label>
+                        Kart Üzerindeki İsim
+                        <input type="text" id="cardHolder" placeholder="AD SOYAD" required>
+                    </label>
+
+                    <label>
+                        Kart Numarası
+                        <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                    </label>
+
+                    <div class="two-inputs">
+                        <label>
+                            Son Kullanma Tarihi
+                            <input type="text" id="cardExpiry" placeholder="AA/YY" maxlength="5" required>
+                        </label>
+                        <label>
+                            CVV
+                            <input type="text" id="cardCvv" placeholder="123" maxlength="3" required>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="checkout-summary">
+                    <h3>Sipariş özeti</h3>
+                    <div id="checkoutItems"></div>
+
+                    <div class="checkout-summary-line">
+                        <span>Ara toplam</span>
+                        <strong id="checkoutSubtotal">₺0</strong>
+                    </div>
+
+                    <div class="checkout-summary-line">
+                        <span>Kargo</span>
+                        <strong id="checkoutShipping">₺0</strong>
+                    </div>
+
+                    <div class="checkout-summary-line discount-line">
+                        <span>İndirim</span>
+                        <strong id="checkoutDiscount">-₺0</strong>
+                    </div>
+
+                    <div class="checkout-total">
+                        <span>Genel Toplam</span>
+                        <strong id="checkoutTotal">₺0</strong>
+                    </div>
+
+                    <button type="submit" class="checkout-btn">
+                        Ödemeyi Tamamla & Siparişi Onayla
+                        <i class="fa-solid fa-lock"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal" id="successModal">
+    <div class="modal-box success-box">
+        <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+        <h2>Siparişin alındı!</h2>
+        <p id="successCustomerNote">
+            Siparişin başarıyla oluşturuldu. Onay bilgileri e-posta adresine gönderildi.
+        </p>
+        <div class="order-number">
+            Sipariş No: <strong id="orderNumber">FZ-000000</strong>
+        </div>
+        <button class="btn btn-primary full" data-close="successModal">Alışverişe Devam Et</button>
+    </div>
+</div>
+
+<!-- GENERIC INFO MODAL -->
+<div class="modal" id="infoModal">
+    <div class="modal-box">
+        <button class="modal-close" data-close="infoModal"><i class="fa-solid fa-xmark"></i></button>
+        <div id="infoModalContent"></div>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">İşlem başarılı.</span>
+</div>
+
+<!-- MOBILE BOTTOM BAR -->
+<div class="mobile-bottom-nav">
+    <button data-mobile-action="home">
+        <i class="fa-solid fa-house"></i>
+        Ana Sayfa
+    </button>
+    <button data-mobile-action="categories">
+        <i class="fa-solid fa-bars-staggered"></i>
+        Kategoriler
+    </button>
+    <button data-mobile-action="favorites">
+        <i class="fa-regular fa-heart"></i>
+        Favoriler
+    </button>
+    <button data-mobile-action="cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        Sepet
+    </button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
